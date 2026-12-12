@@ -6,7 +6,14 @@ from typing import Iterable, Sequence
 
 
 def moyenne(values: Sequence[float]) -> float:
-    """Moyenne arithmetique des valeurs."""
+    """Moyenne arithmetique des valeurs.
+
+    Leve ValueError si la sequence est vide (plutot que ZeroDivisionError) :
+    l'appelant sait ainsi qu'il s'agit d'une entree invalide, sans avoir a
+    deviner le type d'exception d'une division.
+    """
+    if not values:
+        raise ValueError("moyenne: sequence vide")
     total = 0.0
     for v in values:
         total += v
