@@ -15,12 +15,25 @@ et que leurs criteres de succes sont verifiables par commande.
 python -m pip install -e .
 ```
 
-## Utilisation
+## Usage
 
 ```python
 from dshdemo.calc import moyenne
 print(moyenne([1, 2, 3]))  # 2.0
 ```
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+8 tests couvrent le cas nominal et les cas limites (sequence vide, un element, bornes inversees).
+
+## Limites
+
+- Aucune dependance externe : `moyenne` exige une sequence non vide (sinon `ValueError`).
+- Pas de gestion des `NaN`/infinis : non couvert par la version 1.0.0.
 
 ## Etat de depart (volontairement imparfait)
 
